@@ -4,10 +4,7 @@
   <footer class="footer">
     <div class="footer-content">
       <p class="copyright">
-        © 2026 全能工具箱 - 免费在线工具集合
-      </p>
-      <p class="description">
-        提供100+实用工具，让工作更高效
+        如有问题，请联系：微信：nbcxc66666
       </p>
     </div>
   </footer>

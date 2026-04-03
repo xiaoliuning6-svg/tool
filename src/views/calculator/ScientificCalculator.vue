@@ -46,11 +46,13 @@ const handleButton = (btn: string) => {
 }
 
 const handleNumber = (num: string) => {
-  if (shouldResetDisplay.value) {
+  if (display.value === '0') {
+    display.value = num
+  } else if (shouldResetDisplay.value) {
     display.value = num
     shouldResetDisplay.value = false
   } else {
-    display.value = display.value === '0' ? num : display.value + num
+    display.value = display.value + num
   }
 }
 

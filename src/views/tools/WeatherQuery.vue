@@ -51,18 +51,21 @@ const queryWeather = () => {
 
   // 如果城市在映射中，使用对应的天气数据
   // 否则生成随机天气数据
-  if (cityWeatherMap[city.value]) {
+  const cityData = cityWeatherMap[city.value];
+  if (cityData) {
     weatherData.value = {
       city: city.value,
-      ...cityWeatherMap[city.value]
+      temperature: cityData.temperature,
+      weather: cityData.weather
     }
   } else {
     // 生成随机温度 (10-35°C)
     const randomTemp = Math.floor(Math.random() * 26) + 10
     // 随机天气类型
     const weathers = ['晴', '多云', '阴', '小雨', '中雨', '大雨', '雷阵雨']
-    const randomWeather = weathers[Math.floor(Math.random() * weathers.length)]
-    
+    const randomWeatherIndex = Math.floor(Math.random() * weathers.length);
+    const randomWeather = weathers[randomWeatherIndex] || '晴';
+
     weatherData.value = {
       city: city.value,
       temperature: randomTemp,
